@@ -51,9 +51,10 @@ async def main() -> None:
             if not text:
                 continue
 
-            task = asyncio.create_task(agent.handle_user_message(text))
-            background_tasks.add(task)
-            task.add_done_callback(on_task_done)
+            task = await agent.handle_user_message(text)
+            if task is not None:
+                background_tasks.add(task)
+                task.add_done_callback(on_task_done)
 
         if background_tasks:
             print("Waiting for in-progress research to finish...")

@@ -16,6 +16,7 @@ class Settings:
     fetch_preview_lines: int
     fetch_chunk_lines: int
     search_max_results: int
+    checkin_interval_seconds: int
 
     @property
     def has_web_access(self) -> bool:
@@ -33,4 +34,5 @@ def load_settings() -> Settings:
         fetch_preview_lines=int(os.environ.get("FETCH_PREVIEW_LINES", "40")),
         fetch_chunk_lines=int(os.environ.get("FETCH_CHUNK_LINES", "150")),
         search_max_results=int(os.environ.get("SEARCH_MAX_RESULTS", "5")),
+        checkin_interval_seconds=int(os.environ.get("CHECKIN_INTERVAL_SECONDS", "20")),
     )
