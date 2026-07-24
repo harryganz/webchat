@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "webchat"
+version = "0.1.0"
+description = "Terminal Ollama chat agent with async web-research subagents"
+requires-python = ">=3.10"
+dependencies = [
+    "ollama>=0.6.0",
+    "python-dotenv>=1.0.0",
+    "prompt_toolkit>=3.0.0",
+]
+
+[project.scripts]
+webchat = "webchat.cli:run"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/webchat"]
